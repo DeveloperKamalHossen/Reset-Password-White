@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reset Password</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      
+      font-family: Arial, sans-serif;
+      background-image: linear-gradient(to right, #112d49, #007bff);
+      background-color: #112d49;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background-color: white;
+      /* background-image: linear-gradient(to right,#007bff, #112d49); */
+      padding: 1.5rem;
+      /* border-top: violet 1px solid;
+      border-bottom: #007bff 1px solid;
+      border-left: violet 1px solid;
+      border-right: #007bff 1px solid; */
+      border-radius: 12px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 6px 16px rgba(197, 11, 157, 0.1);
+      border: 1px solid violet;
+      /* background: transparent; */
+
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: violet;
+      font-size: 28px;
+      color: #007bff;
+      font-weight: 700;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    h2 span {
+      color: violet;
+      font-weight: 700;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: bold;
+      color: black;
+      font-size: 13px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      background: transparent;
+      border: 1px solid #007bff;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="password"]:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+       background-image: linear-gradient(to right,#007bff, #112d49);
+      color: white;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      color: violet;
+      /* background: transparent; */
+        border: 1px solid #007bff;
+        background-image: linear-gradient(to right, #112d49, #007bff);
+        border-radius: 10px;
+      /* box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2); */
+      transition: all 0.3s ease;
+
+    }
+    .note {
+      margin-top: 0.8rem;
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+    }
+    @media (max-width: 480px) {
+      .container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+    }
+
+
+   p {
+      font-size: 14px;
+      color: #857474;
+      margin-top: 1rem;
+    }
+    p span {
+      color: red;
+      font-weight: bold;
+   }
+
+   a {
+    font-style: italic;
+    text-decoration: none;
+    color: red;
+   }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Reset Your <span>Password</span></h2>
+    <form onsubmit="handleReset(event)">
+      <label for="new-password">New Password</label>
+      <input type="password" id="new-password" required />
+      <label for="confirm-password">Confirm Password</label>
+      <input type="password" id="confirm-password" required />
+      <button type="submit">Reset Password</button>
+    </form>
+    <div class="note" id="note"></div>
+
+     <div style="text-align: center; margin-top: 1rem; padding-top: 1rem;">
+     <p>©Copyright 2025.<a href="https://developerkamal.com/" target="_blank">Developer Kamal Hossen.</a> All Rights Reserved.</p>
+  </div>
+  </div>
+  <script>
+    function handleReset(event) {
+      event.preventDefault();
+      const newPass = document.getElementById("new-password").value;
+      const confirmPass = document.getElementById("confirm-password").value;
+      const note = document.getElementById("note");
+      if (newPass === confirmPass) {
+        note.style.color = "green";
+        note.textContent = "✅ Passwords match. Password reset successful (simulated).";
+      } else {
+        note.style.color = "red";
+        note.textContent = "❌ Passwords do not match. Please try again.";
+      }
+    }
+  </script>
+ 
+</body>
+</html>
